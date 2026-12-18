@@ -1,0 +1,9 @@
+# Ignore generated vector database files & local Python caches
+knowledge_db/*
+!knowledge_db/.gitkeep
+docs_raw/*.pdf
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/

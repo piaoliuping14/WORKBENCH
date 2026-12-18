@@ -1,0 +1,27 @@
+# === OS & Editor ===
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
+
+# === Node / VitePress (Phase 3) ===
+node_modules/
+phase3-personal-site/docs/.vitepress/cache/
+phase3-personal-site/docs/.vitepress/dist/
+
+# === Python / RAG Vector DB & Copyrighted PDFs (Phase 1) ===
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+phase1-stm32-rag/knowledge_db/*
+!phase1-stm32-rag/knowledge_db/.gitkeep
+phase1-stm32-rag/docs_raw/*.pdf
+资料/*.pdf
+
+# === Keil / Embedded Projects (already in separate repos) ===
+项目/
+资料/*.pdf

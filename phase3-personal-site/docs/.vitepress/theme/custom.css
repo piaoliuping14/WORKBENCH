@@ -1,0 +1,254 @@
+:root {
+  /* Swiss Technical Monograph Palette — Crisp monochrome ink + disciplined Signal Teal */
+  --vp-c-brand-1: #0f766e;
+  --vp-c-brand-2: #115e59;
+  --vp-c-brand-3: #0d9488;
+  --vp-c-brand-soft: rgba(15, 118, 110, 0.08);
+
+  --vp-c-bg: #fafafa;
+  --vp-c-bg-alt: #f4f4f5;
+  --vp-c-bg-soft: #ffffff;
+  --vp-c-divider: #e4e4e7;
+  --vp-c-text-1: #0b0b0b;
+  --vp-c-text-2: rgba(11, 11, 11, 0.64);
+  --vp-c-text-3: rgba(11, 11, 11, 0.44);
+
+  --vp-font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --vp-font-family-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --mono-ink: #0b0b0b;
+  --mono-ink-inv: #fafafa;
+  --mono-hairline: #e4e4e7;
+  --mono-surface: #ffffff;
+  --mono-surface-subtle: #f4f4f5;
+}
+
+.dark {
+  --vp-c-brand-1: #2dd4bf;
+  --vp-c-brand-2: #5eead4;
+  --vp-c-brand-3: #14b8a6;
+  --vp-c-brand-soft: rgba(45, 212, 191, 0.1);
+
+  --vp-c-bg: #0c0c0e;
+  --vp-c-bg-alt: #121215;
+  --vp-c-bg-soft: #141417;
+  --vp-c-divider: #242429;
+  --vp-c-text-1: #f4f4f5;
+  --vp-c-text-2: rgba(244, 244, 245, 0.66);
+  --vp-c-text-3: rgba(244, 244, 245, 0.44);
+
+  --mono-ink: #f4f4f5;
+  --mono-ink-inv: #0c0c0e;
+  --mono-hairline: #242429;
+  --mono-surface: #141417;
+  --mono-surface-subtle: #18181c;
+}
+
+/* Global Typography Polish */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.VPNavBar {
+  border-bottom: 1px solid var(--mono-hairline) !important;
+  background-color: color-mix(in srgb, var(--vp-c-bg) 88%, transparent) !important;
+  backdrop-filter: blur(12px);
+}
+
+.VPNavBarSocialLinks,
+.VPSocialLinks {
+  display: none !important;
+}
+
+.VPNavBarTitle .title {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.VPSidebar {
+  background-color: var(--vp-c-bg) !important;
+  border-right: 1px solid var(--mono-hairline);
+}
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3 {
+  letter-spacing: -0.022em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.vp-doc h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.vp-doc p {
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+
+.VPFooter {
+  border-top: 1px solid var(--mono-hairline) !important;
+  background: var(--vp-c-bg) !important;
+}
+
+/* Shared Micro-Index & Hairline Utility Tokens */
+.mono-eyebrow {
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vp-c-text-3);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Minimal Filter Pills */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border: 1px solid var(--mono-hairline);
+  background: transparent;
+  color: var(--vp-c-text-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.tag-pill:hover {
+  border-color: var(--mono-ink);
+  color: var(--mono-ink);
+}
+
+.tag-pill.active {
+  background: var(--mono-ink);
+  border-color: var(--mono-ink);
+  color: var(--mono-ink-inv);
+}
+
+/* Instrument Panel Primitives (used in /lab/) */
+.tool-panel {
+  border: 1px solid var(--mono-hairline);
+  border-radius: 6px;
+  padding: 1.35rem;
+  background: var(--mono-surface);
+  margin-top: 1.25rem;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 1rem;
+}
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.tool-field label {
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--vp-c-text-2);
+}
+
+.tool-input,
+.tool-select {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 4px;
+  border: 1px solid var(--mono-hairline);
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.15s ease;
+}
+
+.tool-input:focus,
+.tool-select:focus {
+  outline: none;
+  border-color: var(--vp-c-brand-1);
+}
+
+.tool-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  border: 1px solid var(--mono-hairline);
+  background: var(--mono-surface);
+  color: var(--vp-c-text-1);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tool-btn:hover:not(:disabled) {
+  border-color: var(--mono-ink);
+}
+
+.tool-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.tool-btn.primary {
+  background: var(--mono-ink);
+  border-color: var(--mono-ink);
+  color: var(--mono-ink-inv);
+}
+
+.tool-btn.primary:hover:not(:disabled) {
+  opacity: 0.86;
+}
+
+.tool-btn.danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #ffffff;
+}
+
+.tool-stat-box {
+  padding: 0.9rem 1rem;
+  border-radius: 4px;
+  background: var(--vp-c-bg);
+  border: 1px solid var(--mono-hairline);
+}
+
+.tool-stat-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--vp-c-text-3);
+}
+
+.tool-stat-value {
+  font-size: 1.28rem;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  font-family: var(--vp-font-family-mono);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.25rem;
+}
+
+.tool-stat-value.accent {
+  color: var(--vp-c-brand-1);
+}
